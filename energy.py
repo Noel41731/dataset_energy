@@ -1,0 +1,10 @@
+import joblib
+model = joblib.load("energy_model.pkl")
+bte = int(input("Enter Building type:"))
+sf = int(input("Enter Square footage:"))
+occupants = int(input("Enter the number of occupants:"))
+appliances = int(input("Enter the number of appliances used:"))
+temp = float(input("Enter the average temperature:"))
+days = int(input("Enter the days of the week:"))
+result = model.predict([[bte,sf,occupants,appliances,temp,days]])
+print(result)
